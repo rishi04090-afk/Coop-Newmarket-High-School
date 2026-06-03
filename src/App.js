@@ -18,6 +18,12 @@ const formatLabel = (dateKey) => {
   });
 };
 
+const previewText = (tasksForDate) => {
+  if (!tasksForDate || tasksForDate.length === 0) return null;
+  const firstTask = tasksForDate[0];
+  return firstTask.length > 28 ? `${firstTask.slice(0, 28)}...` : firstTask;
+};
+
 function App() {
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [selectedDate, setSelectedDate] = useState(formatDateKey(new Date()));
@@ -123,6 +129,7 @@ function App() {
           {monthDays.map(({ date, key }) => {
             const isSelected = key === selectedDate;
             const count = tasks[key]?.length || 0;
+            const preview = previewText(tasks[key]);
             return (
               <button
                 type="button"
@@ -132,6 +139,7 @@ function App() {
               >
                 <span className="date-number">{date.getDate()}</span>
                 {count > 0 && <span className="task-count">{count}</span>}
+                {preview && <span className="task-preview">{preview}</span>}
               </button>
             );
           })}
